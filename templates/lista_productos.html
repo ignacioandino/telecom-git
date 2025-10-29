@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+
+{% load static %}
+<!-- {% block title %} Productos - Gestor de inventario {% endblock %} -->
+{% block content %}
+
+<head>
+    <style>
+        .search-form {
+            margin: 20px 0;
+            display: flex;
+            gap: 10px;
+            max-width: 500px;
+            margin-left: 100px;
+        }
+
+        .search-form input[type="text"] {
+            flex: 1;
+            padding: 10px 15px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .search-form input[type="text"]:focus {
+            outline: none;
+            border-color: #4CAF50;
+        }
+
+        .search-form button {
+            padding: 10px 25px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .search-form button:hover {
+            background-color: #45a049;
+        }
+
+        .search-form button:active {
+            transform: scale(0.98);
+        }
+
+        table {
+            width: 80%;
+            border-collapse: collapse;
+            margin-left: 100px;
+        }
+
+        th,
+        td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<h1 style="margin-left: 500px;">Lista de Productos</h1>
+
+<form method="GET" class="search-form">
+    <input type="text" name="buscar" placeholder="Buscar producto..." value="{{ busqueda }}">
+    <button type="submit">Buscar</button>
+</form>
+
+<div style="margin: 20px 100px;">
+    <a href="{% url 'gestor_stock:agregar_producto' %}"
+        style="display: inline-block; padding: 10px 20px; background-color: #4CAF50; color: white; text-decoration: none; border-radius: 5px;">
+        + Nuevo Producto
+    </a>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Fecha de Creación</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for producto in productos %}
+        <tr>
+            <td>{{ producto.codigo }}</td>
+            <td>{{ producto.nombre }}</td>
+            <td>${{ producto.precio }}</td>
+            <td>{{ producto.stock }}</td>
+            <td>{{ producto.fecha_creacion|date:"d/m/Y H:i" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" style="text-align: center;">No hay productos disponibles</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+
+
+{% endblock %}

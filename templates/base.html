@@ -1,0 +1,151 @@
+{% load static %} 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="{% static 'images/icon.png' %}">
+    <title> {%block title%} Inico - Gestor de Inventario {% endblock %}</title>
+</head>
+<!-- En tu base.html, dentro del <head> -->
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+
+    nav {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        padding: 1rem 2rem;
+        border-radius: 15px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        max-width: 1200px;
+        margin: 2rem auto;
+    }
+
+    nav ul {
+        list-style: none;
+        display: flex;
+        gap: 2rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a {
+        text-decoration: none;
+        color: #2d3748;
+        font-weight: 600;
+        padding: 0.75rem 1.5rem;
+        display: block;
+        border-radius: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    nav a::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        transition: left 0.3s ease;
+        z-index: -1;
+        border-radius: 10px;
+    }
+
+    nav a:hover {
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    }
+
+    nav a:hover::before {
+        left: 0;
+    }
+
+    footer {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    padding: 2rem;
+    text-align: center;
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.1);
+    margin-top: 4rem;
+
+}
+
+footer p {
+    color: #2d3748;
+    font-size: 0.95rem;
+    font-weight: 500;
+    position: relative;
+    display: inline-block;
+}
+
+footer p::before {
+    content: '©';
+    margin-right: 0.3rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+footer p::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 2px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    transition: width 0.3s ease;
+}
+
+footer:hover p::after {
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    footer {
+        padding: 1.5rem 1rem;
+    }
+
+    footer p {
+        font-size: 0.85rem;
+    }
+}
+</style>
+<body>
+    <nav>
+        <ul>
+            <li><a href="{% url 'gestor_stock:lista_productos' %}">Inicio</a></li>
+            <li><a href="{% url 'gestor_stock:agregar_producto' %}" target="_blank">Agregar productos</a></li>
+>
+            
+        </ul>
+    </nav>
+    <main>
+        {% block content %}
+        
+        <!-- contenido de la pagina -->
+        {% endblock %}
+    </main>
+    <footer>
+        <p>Gestor de Inventario. Creado por Ignacio Andino</p>
+    </footer>
+
+</body>
+</html>
